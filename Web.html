@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Chance Wardrobe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f4f4f4;
+}
+
+/* NAVBAR */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#111;
+  padding:15px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.logo{
+  color:white;
+  font-size:22px;
+  font-weight:600;
+}
+.logo span{color:#ff6f61;}
+
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  font-size:15px;
+  cursor:pointer;
+}
+nav a:hover{color:#ff6f61;}
+
+/* SECTIONS */
+section{
+  display:none;
+  padding:100px 50px 50px;
+  min-height:100vh;
+}
+
+/* HOME */
+#home{
+  background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.pexels.com/photos/994523/pexels-photo-994523.jpeg") center/cover no-repeat;
+  color:white;
+ 
+}
+#centre{
+    width: 100%;
+    height: 90%;
+    text-align: center;
+    padding-top: 15%;
+   padding-bottom: 10%;
+ 
+}
+
+#home h1{
+  line-height: 1.2;
+}
+#home span{color:#ff6f61;}
+#home p{font-size: 16PX;
+margin-bottom: 20PX;}
+.btn{
+  padding:12px 30px;
+  background:#ff6f61;
+  border:none;
+  color:white;
+  border-radius:5px;
+  cursor:pointer;
+}
+.btn:hover{background:#e55b50;}
+
+/* SHOP */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  margin-top:30px;
+  flex-wrap: nowrap;
+}
+.product{
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+.product img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+ .product h3,
+.product p{
+  padding:8px 12px;
+}
+.price{color:#ff6f61;font-weight:600;}
+.product button{
+  width:90%;
+  margin:10px auto 15px;
+  display:block;
+  padding:8px;
+  background:#111;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
+.product button:hover{background:#ff6f61;}
+
+/* ABOUT */
+.about-box{
+  max-width:800px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+/* CONTACT */
+form{
+  max-width:500px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+form input,textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+form button{
+  width:100%;
+  padding:12px;
+  background:#ff6f61;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
+
+
+.chat-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:#111;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  z-index:9999;
+}
+
+.chat-box{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  max-width:400px;
+  height:90%;
+  background:white;
+  box-shadow:0 0 15px rgba(0,0,0,.3);
+  display:none;
+  flex-direction:column;
+  z-index:10000;
+}
+
+.chat-header{
+  background:#000;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.chat-header button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.chat-body{
+  padding:15px;
+  overflow-y:auto;
+  flex:1;
+}
+
+.bot-msg{
+  background:#f1f1f1;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:15px;
+}
+
+.chat-body h4{
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.quick{
+  width:100%;
+  padding:12px;
+  margin-bottom:8px;
+  border:1px solid #ccc;
+  background:white;
+  border-radius:8px;
+  text-align:left;
+  cursor:pointer;
+}
+
+.quick:hover{
+  background:#f5f5f5;
+}
+
+.chat-input{
+  display:flex;
+  padding:10px;
+  border-top:1px solid #ddd;
+}
+
+.chat-input input{
+  flex:1;
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+.chat-input button{
+  margin-left:8px;
+  padding:10px 15px;
+  background:#000;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{padding:15px 20px;}
+  nav a{margin-left:10px;font-size:14px;}
+  #home h1{font-size:32px;}
+}
+
+.user-msg{
+  background:#111;
+  color:white;
+  padding:10px;
+  border-radius:8px;
+  margin:10px 0;
+  text-align:right;
+}
+
+
+/* Smooth global transitions */
+*{
+  transition: all 0.3s ease;
+}
+
+/* Navbar animation */
+header{
+  backdrop-filter: blur(6px);
+}
+nav a{
+  position: relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0%;
+  height:2px;
+  background:#ff6f61;
+  transition:0.3s;
+}
+nav a:hover::after{
+  width:100%;
+}
+
+/* Section fade-in */
+section{
+  animation: fadeIn 0.6s ease-in-out;
+}
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform: translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+
+/* Buttons hover */
+.btn,
+.product button,
+form button{
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+.btn:hover,
+.product button:hover,
+form button:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Product cards */
+.product{
+  transition:0.4s ease;
+}
+.product:hover{
+  transform: translateY(-8px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+.product img{
+  transition:0.4s;
+}
+.product:hover img{
+  transform: scale(1.05);
+}
+
+/* Cart box */
+#cartItems{
+  animation: fadeIn 0.4s ease;
+}
+
+/* Form inputs focus */
+input:focus,
+textarea:focus{
+  outline:none;
+  border-color:#ff6f61;
+  box-shadow:0 0 0 2px rgba(255,111,97,0.2);
+}
+
+/* Chat button pulse */
+.chat-btn{
+  animation: pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(0,0,0,0.5);}
+  70%{box-shadow:0 0 0 15px rgba(0,0,0,0);}
+  100%{box-shadow:0 0 0 0 rgba(0,0,0,0);}
+}
+
+/* Mobile polish */
+@media(max-width:600px){
+  #centre{
+    padding-top:30%;
+  }
+  .products{
+    gap:18px;
+  }
+}
+
+
+/* ===== LOADER ===== */
+#loader{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#111;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+}
+
+#loader p{
+  color:white;
+  margin-top:15px;
+  letter-spacing:2px;
+  font-size:16px;
+}
+
+.spinner{
+  width:60px;
+  height:60px;
+  border:6px solid #333;
+  border-top:6px solid #ff6f61;
+  border-radius:50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <p>Second Chance Wardrobe</p>
+</div>
+
+<header>
+  <div class="logo">Second Chance <span>Wardrobe</span></div>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('shop')">Shop</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('contact')">Contact</a>
+    <a onclick="showSection('cart')" href="#">🛒 Cart(<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div id="centre">
+    <h1>Give Fashion a <span>Second Chance</span></h1>
+    <p>Affordable • Sustainable • Stylish Women’s Wear</p>
+    <button class="btn" onclick="showSection('shop')">Shop Now</button>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <h2 style="text-align:center">Featured Products</h2>
+  <div class="products">
+    <div class="product">
+      <img src="images/black embroidery.jpeg">
+      <h3>New Condition</h3>
+      <p class="price">PKR 3,500</p>
+      <!-- <button>Add to Cart</button> -->
+       <button onclick="addToCart('Black Summer Dress', 3500)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/black.jpeg">
+      <h3>only one time wear</h3>
+      <p class="price">PKR 3,500</p>
+      <!-- <button>Add to Cart</button> -->
+       <button onclick="addToCart('Green Plain Dress', 3500)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/bridal dress.jpeg">
+      <h3>New condition only 1time wear</h3>
+      <p class="price">PKR 10,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 10000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/bridal.jpeg">
+      <h3>Bridal maxi Only 1time wear</h3>
+      <p class="price">PKR 10,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 10000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/sharara.jpeg">
+      <h3>Just 2 3 hours used</h3>
+      <p class="price">PKR 8,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 8000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/green maxi.jpeg">
+      <h3>Only 4 to 5 hours wear</h3>
+      <p class="price">PKR 9,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 9000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/pink maxi.jpeg">
+      <h3>Excellent condition</h3>
+      <p class="price">PKR 9,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 9000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/orangish.jpeg">
+      <h3>Carefully maintained only 2hr wear</h3>
+      <p class="price">PKR 4,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 4000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/red maxi.jpeg">
+      <h3>New condition just 1hr wear</h3>
+      <p class="price">PKR 10,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 10000)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="images/parrot green.jpeg">
+      <h3>New condition</h3>
+      <p class="price">PKR 4,000</p>
+      <!-- <button>Add to Cart</button> -->
+      <button onclick="addToCart('Silk Long Shirt', 4000)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-box">
+    <h2>About Us</h2><br>
+    <p>
+      Second Chance Wardrobe is a sustainable women’s fashion store where style meets purpose. We believe great fashion deserves more than one life, which is why we carefully curate stylish, affordable, and high-quality pre-loved outfits.
+Each piece is hand-checked for quality, comfort, and trend, so you can shop with confidence while making an eco-friendly choice.
+</p><br>
+<p> Our goal is to help you look good, feel confident, and support sustainable fashion—without compromising on style or budget.
+At Second Chance Wardrobe, every outfit tells a story… and yours is just getting started.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <form>
+    <h2>Contact Us</h2>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Message" rows="5"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- CART -->
+<section id="cart">
+  <h2 style="text-align:center">Your Cart</h2>
+  <div id="cartItems" style="max-width:600px;margin:30px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.1);">
+    <p>Your cart is empty 🛒</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Second Chance Wardrobe
+</footer>
+
+<!-- CHAT BUTTON -->
+<div class="chat-btn" onclick="openChat()">💬</div>
+
+<!-- CHAT BOX -->
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <span>Chat with us</span>
+    <button onclick="closeChat()">✕</button>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <p class="bot-msg">👋 Hi, message us with any questions. We're happy to help!</p>
+
+    <h4>Instant answers</h4>
+
+    <button class="quick">Track my order</button>
+    <button class="quick">What is your contact info?</button>
+    <button class="quick">What are your shipping details?</button>
+    <button class="quick">What is your return policy?</button>
+    <button class="quick">Retail store locations</button>
+    <button class="quick">What is your exchange policy?</button>
+  </div>
+  <div class="chat-input">
+    <input type="text" placeholder="Write message">
+    <button>➤</button>
+  </div>
+</div>
+
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(sec=>{
+    sec.style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+}
+showSection('home'); // default
+
+// CART SYSTEM
+let cart = [];
+let cartCount = 0;
+
+function addToCart(name, price){
+  cart.push({name, price});
+  cartCount++;
+  document.getElementById('cartCount').innerText = cartCount;
+  updateCartUI();
+  alert(name + " added to cart 🛒");
+}
+
+function updateCartUI(){
+  const cartBox = document.getElementById('cartItems');
+
+  if(cart.length === 0){
+    cartBox.innerHTML = "<p>Your cart is empty 🛒</p>";
+    return;
+  }
+
+  let total = 0;
+  cartBox.innerHTML = "";
+
+  cart.forEach((item, index)=>{
+    total += item.price;
+    cartBox.innerHTML += `
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+        <span>${item.name}</span>
+        <span>PKR ${item.price}</span>
+      </div>
+    `;
+  });
+
+  cartBox.innerHTML += `
+    <hr>
+    <h3 style="text-align:right;">Total: PKR ${total}</h3>
+  `;
+}
+function openChat(){
+  document.getElementById("chatBox").style.display = "flex";
+}
+
+function closeChat(){
+  document.getElementById("chatBox").style.display = "none";
+}
+
+
+window.addEventListener("load", function(){
+  const loader = document.getElementById("loader");
+  setTimeout(()=>{
+    loader.style.opacity = "0";
+    loader.style.pointerEvents = "none";
+    setTimeout(()=>loader.style.display="none", 500);
+  }, 1500);
+});
+
+
+</script>
+
+</body>
+</html>
